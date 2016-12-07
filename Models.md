@@ -29,6 +29,14 @@ Cart:
 }
 ```
 
+CartProduct:
+```
+{
+  CartID: int
+  ProductID: int
+}
+```
+
 ### Categories
 Category:
 ```
@@ -85,5 +93,13 @@ TryLoginResponse:
   Success: boolean
   [Message: string]
   [Account: Account]
+}
+```
+
+PostResponse
+```
+{
+  Success: boolean
+  [Message: string]
 }
 ```
