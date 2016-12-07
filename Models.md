@@ -57,6 +57,19 @@ Customer:
 }
 ```
 
+### Orders
+Order:
+```
+{
+  OrderID: int
+  Customer: Customer
+  Address: Address
+  StripeID: string
+  OrderDate: DateTime
+  Products: Array[Product]
+}
+```
+
 ### Products
 Product:
 ```
