@@ -40,11 +40,11 @@ POST /cart
 Content: CartProduct
 ```
 
-Returns a ```PostResponse``` model.
+Returns a ```PostResponse``` model and ```HttpStatusCode.OK```.
 
-If the ```Product``` was added to the ```Cart```, ```PostResponse``` contains ```HttpStatusCode.OK``` and has a value of true for Success.
+If the ```Product``` was added to the ```Cart```, ```PostResponse``` contains a value of true for Success.
 
-Otherwise, ```HttpStatusCode.NotAcceptable``` is returned and ```PostResponse``` contains a value of true for Success and a Message stating what went wrong (either the cart does not exist, the product does not exist, or there was a problem saving to the database).
+Otherwise,  ```PostResponse``` contains a value of true for Success and a Message stating what went wrong (either the cart does not exist, the product does not exist, or there was a problem saving to the database).
 
 ## Categories
 
