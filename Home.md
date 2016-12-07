@@ -2,15 +2,6 @@
 
 ## Accounts
 
-Account Object:
-```
-{
-  AccountID: int
-  Username: string
-  Role: ["admin", "customer"]
-}
-```
-
 ### Get a Single Account
 ```
 GET /account/{id}
@@ -32,28 +23,7 @@ If the provided Username does not match any ```Account```s in the database, or t
 
 Otherwise, an ```Acccount``` is returned and Success is ```true```.
 
-## Addresses
-
-Address object:
-```
-{
-  AddressID: int
-  Street: string
-  City: string
-  State: string
-  Zip: string
-}
-```
-
 ## Carts
-
-Cart object:
-```
-{
-  Customer: Customer
-  Products: Array[Product]
-}
-```
 
 ### Get a Cart
 ```
@@ -66,62 +36,9 @@ If a ```Cart``` with that ```id``` cannot be found, an ```ErrorMessage``` object
 
 ## Categories
 
-Category object:
+### List All Categories
 ```
-{
-  CategoryID: int
-  Name: string
-}
+GET /category
 ```
 
-## Customers
-
-Customer object:
-```
-{
-  CustomerID: int
-  Name: string
-  Account: Account
-  Address: Address
-}
-```
-
-## Products
-
-Product object:
-```
-{
-  ProductID: int
-  Name: string
-  Description: string
-  Price: decimal
-  ImagePath: string
-  Category: Category
-}
-```
-
-## Miscellaneous Models
-
-ErrorMessage object:
-```
-{
-  Message: string
-}
-```
-
-TryLoginRequest object:
-```
-{
-  Username: string
-  Password: string
-}
-```
-
-TryLoginResponse object:
-```
-{
-  Success: boolean
-  [Message: string]
-  [Account: Account]
-}
-```
+Returns an ```Array[Category]``` with all of the categories in the database and ```HttpStatusCode.OK```.
