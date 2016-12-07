@@ -4,7 +4,7 @@
 
 ### Get a Single Account
 ```
-GET /account/{id}
+GET /account/{id:int}
 ```
 
 Returns ```HttpStatusCode.OK``` and ```Account``` if ```Account``` with ```id``` exists.
@@ -27,12 +27,24 @@ Otherwise, an ```Acccount``` is returned and Success is ```true```.
 
 ### Get a Cart
 ```
-GET /cart/{id}
+GET /cart/{id:int}
 ```
 
 Returns the ```Cart``` object with the associated ```id``` and ```HttpStatusCode.OK```.
 
 If a ```Cart``` with that ```id``` cannot be found, an ```ErrorMessage``` object and ```HttpStatusCode.NotFound``` is returned.
+
+### Add a Product to a Cart
+```
+POST /cart
+Content: CartProduct
+```
+
+Returns a ```PostResponse``` model.
+
+If the ```Product``` was added to the ```Cart```, ```PostResponse``` contains ```HttpStatusCode.OK``` and has a value of true for Success.
+
+Otherwise, ```HttpStatusCode.NotAcceptable``` is returned and ```PostResponse``` contains a value of true for Success and a Message stating what went wrong (either the cart does not exist, the product does not exist, or there was a problem saving to the database).
 
 ## Categories
 
