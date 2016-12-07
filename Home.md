@@ -44,7 +44,19 @@ Returns a ```PostResponse``` model and ```HttpStatusCode.OK```.
 
 If the ```Product``` was added to the ```Cart```, ```PostResponse``` contains a value of true for Success.
 
-Otherwise,  ```PostResponse``` contains a value of true for Success and a Message stating what went wrong (either the cart does not exist, the product does not exist, or there was a problem saving to the database).
+Otherwise,  ```PostResponse``` contains a value of false for Success and a Message stating what went wrong (either the cart does not exist, the product does not exist, the product is already in the cart, or there was a problem saving to the database).
+
+### Remove a Product from a Cart
+```
+DELETE /cart
+Content: CartProduct
+```
+
+Returns a ```PostResponse``` model and ```HttpStatusCode.OK```.
+
+If the ```Product``` was removed from the ```Cart```, ```PostResponse``` contains a value of true for Success.
+
+Otherwise,  ```PostResponse``` contains a value of false for Success and a Message stating what went wrong (either the cart does not exist, the product does not exist, the product is not in the cart, or there was a problem saving to the database).
 
 ## Categories
 
@@ -54,3 +66,12 @@ GET /category
 ```
 
 Returns an ```Array[Category]``` with all of the categories in the database and ```HttpStatusCode.OK```.
+
+## Products
+
+### List All Products
+```
+GET /product
+```
+
+Returns an ```Array[Product]``` with all of the categories in the database and ```HttpStatusCode.OK```.
