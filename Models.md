@@ -60,6 +60,7 @@ Product:
   ImagePath: string
   Category: Category
 }
+```
 
 ### Miscellaneous Models
 
@@ -85,5 +86,4 @@ TryLoginResponse:
   [Message: string]
   [Account: Account]
 }
-```
 ```
