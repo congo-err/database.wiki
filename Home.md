@@ -67,6 +67,22 @@ GET /category
 
 Returns an ```Array[Category]``` with all of the categories in the database and ```HttpStatusCode.OK```.
 
+## Orders
+
+### List All Orders
+```
+GET /order/list
+```
+
+Returns an ```Array[Order]``` with all of the orders in the database and ```HttpStatusCode.OK```.
+
+### List All Orders From a Customer
+```
+GET /order/list/{id:int}
+```
+
+Returns an ```Array[Order]``` with all of the orders from a customer in the database and ```HttpStatusCode.OK```.
+
 ## Products
 
 ### List All Products
