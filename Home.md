@@ -74,4 +74,11 @@ Returns an ```Array[Category]``` with all of the categories in the database and 
 GET /product
 ```
 
-Returns an ```Array[Product]``` with all of the categories in the database and ```HttpStatusCode.OK```.
+Returns an ```Array[Product]``` with all of the products in the database and ```HttpStatusCode.OK```.
+
+### List All of the Products in a Category
+```
+GET /category/{id:int}
+```
+
+Returns ```HttpStatusCode.OK``` and an ```Array[Product]``` with all of the active products in the database with a category with matching ```id```.
