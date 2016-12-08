@@ -48,7 +48,7 @@ Otherwise,  ```PostResponse``` contains a value of false for Success and a Messa
 
 ### Remove a Product from a Cart
 ```
-DELETE /cart
+DELETE /cart/{cartID:int}/{productID:int}
 Content: CartProduct
 ```
 
