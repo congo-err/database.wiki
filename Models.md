@@ -70,6 +70,16 @@ Order:
 }
 ```
 
+OrderRequest:
+```
+{
+  CustomerID: int
+  AddressID: int
+  StripeID: string
+  ProductIDs: Array[int]
+}
+```
+
 ### Products
 Product:
 ```
