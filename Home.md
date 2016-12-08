@@ -49,7 +49,6 @@ Otherwise,  ```PostResponse``` contains a value of false for Success and a Messa
 ### Remove a Product from a Cart
 ```
 DELETE /cart/{cartID:int}/{productID:int}
-Content: CartProduct
 ```
 
 Returns a ```PostResponse``` model and ```HttpStatusCode.OK```.
@@ -57,6 +56,17 @@ Returns a ```PostResponse``` model and ```HttpStatusCode.OK```.
 If the ```Product``` was removed from the ```Cart```, ```PostResponse``` contains a value of true for Success.
 
 Otherwise,  ```PostResponse``` contains a value of false for Success and a Message stating what went wrong (either the cart does not exist, the product does not exist, the product is not in the cart, or there was a problem saving to the database).
+
+### Clear a Cart of All Products
+```
+DELETE /cart/{id:int}
+```
+
+Returns a ```PostResponse``` model and ```HttpStatusCode.OK```.
+
+If the ```Cart``` exists, ```PostResponse``` contains a value of true for Success.
+
+Otherwise,  ```PostResponse``` contains a value of false for Success and a Message stating what went wrong (the cart could not be found or the database could not be updated).
 
 ## Categories
 
