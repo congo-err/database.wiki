@@ -93,6 +93,18 @@ GET /order/list/{id:int}
 
 Returns an ```Array[Order]``` with all of the orders from a customer in the database and ```HttpStatusCode.OK```.
 
+### Create an Order
+```
+POST /order
+Content: OrderRequest
+```
+
+Returns a ```PostResponse``` model and ```HttpStatusCode.OK```.
+
+If the ```Order``` was successfully created, ```PostResponse``` contains a value of true for Success.
+
+Otherwise,  ```PostResponse``` contains a value of false for Success and a Message stating what went wrong (the address was not found, the customer was not found, a product was not found, or there was a problem adding the order to the database).
+
 ## Products
 
 ### List All Products
